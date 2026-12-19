@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bếp nhà Oanh</title>
+<meta name="apple-mobile-web-app-title" content="Bếp nhà"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#C2410C"><link rel="icon" href="icon-180.png"><link rel="apple-touch-icon" href="icon-180.png">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--brand:#C2410C;--ink:#431407;--brand-50:#FFF1E6;--mint:#DCF2E3;--yellow:#FFE7A3;--bg:#FFFBF5;--line:#F1E4D6;--muted:#7C6F64}
+*{box-sizing:border-box}body{margin:0;font:15px/1.55 'Be Vietnam Pro',system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+button,input,select,textarea{font:inherit;color:inherit}.hidden{display:none!important}a{color:var(--brand)}
+.wrap{max-width:640px;margin:0 auto;padding:16px 14px calc(80px + env(safe-area-inset-bottom))}
+.card{background:#fff;border-radius:18px;border:1.5px solid var(--line);padding:16px;margin-bottom:12px}
+.in{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;outline:0;margin-top:8px}.in:focus{border-color:var(--brand)}textarea.in{min-height:90px}
+.btn{border:0;border-radius:12px;padding:10px 16px;font-weight:600;cursor:pointer;background:var(--brand-50);color:var(--brand)}.btn.pri{background:var(--brand);color:#fff}.btn.sm{padding:5px 10px;font-size:13px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.muted{color:var(--muted)}.small{font-size:13px}
+h1{font-size:21px;margin:4px 0 12px;padding:18px 16px;border-radius:18px;color:#fff;background:linear-gradient(120deg,#C2410C,#F59E0B)}h3{margin:14px 0 6px;font-size:15px;color:var(--brand)}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:8px}.chip{border:1.5px solid var(--line);background:#fff;border-radius:20px;padding:6px 12px;cursor:pointer;white-space:nowrap}.chip.on{background:var(--brand);color:#fff;border-color:var(--brand);font-weight:600}
+.rc{cursor:pointer}.rc b{display:block}.tag{font-size:12px;border-radius:8px;padding:1px 7px;background:var(--brand-50);color:var(--brand)}
+ul,ol{margin:4px 0;padding-left:22px}li{margin:3px 0}
+.tab{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;padding:6px 0 calc(6px + env(safe-area-inset-bottom))}
+.tab button{flex:1;border:0;background:none;font-size:12px;font-weight:600;color:var(--muted);padding:4px 0}.tab button.on{color:var(--brand)}.tab b{display:block;font-size:22px}
+.login{min-height:100vh;display:grid;place-items:center;padding:20px}.login .card{width:100%;max-width:360px;text-align:center}
+.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:var(--brand);color:#fff;padding:10px 16px;border-radius:12px;z-index:9}
+</style>
+</head>
+<body>
+<div id="login" class="login hidden"><div class="card">
+  <img src="icon-180.png" alt="" width="72" height="72" style="border-radius:18px"><h2 style="margin:4px 0">Bếp nhà Oanh</h2>
+  <p class="muted small">Dùng cùng email & mật khẩu với Tí hon Studio</p>
+  <input id="lemail" class="in" type="email" value="kieuoanh0912@gmail.com" autocomplete="email">
+  <input id="lpass" class="in" type="password" placeholder="Mật khẩu" autocomplete="current-password" onkeydown="event.key==='Enter'&&login()">
+  <button class="btn pri" style="width:100%;margin-top:12px" onclick="login()">Đăng nhập</button>
+  <p id="lmsg" class="small muted"></p>
+</div></div>
+<div id="app" class="hidden"><div class="wrap" id="main"></div><nav class="tab" id="tab"></nav></div>
+
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+// Khoá publishable công khai; dữ liệu bảo vệ bằng RLS is_owner().
+const sb = createClient('https://adfbdlrdjnuppooizigv.supabase.co', 'sb_publishable_MuRXH0X6Ml3jUgzl2XGg9w_lQKFbY6K');
+const OWNER = 'kieuoanh0912@gmail.com';
+const CATS = {'Món ăn':['Bò','Gà','Heo','Vịt','Cá','Hải sản','Trứng','Đậu phụ','Rau củ','Bún – Phở – Mì','Bánh','Khác'],
+              'Bí quyết':['Nước dùng','Sơ chế','Nêm nếm – Nước chấm','Bảo quản','Khác']};
+const $ = s => document.querySelector(s);
+const esc = s => String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeUrl = u => /^https?:\/\//.test(u||'') ? esc(u) : '';
+const lines = s => (s||'').split('\n').map(x=>x.trim()).filter(Boolean);
+const S = {page:'Món ăn', cat:'', q:'', open:null, edit:null, rows:[]};
+const toast = t => { const d=document.createElement('div'); d.className='toast'; d.textContent=t; document.body.append(d); setTimeout(()=>d.remove(),1800); };
+const err = e => { if(e){ toast('Lỗi: '+e.message); throw e; } };
+
+const refresh = async () => { const r=await sb.from('cook_recipe').select('*').order('fav',{ascending:false}).order('id',{ascending:false}); err(r.error); S.rows=r.data; render(); };
+window.login = async () => {
+  const email=$('#lemail').value.trim().toLowerCase();
+  if(email!==OWNER) return $('#lmsg').textContent='Email này không có quyền.';
+  const {error}=await sb.auth.signInWithPassword({email,password:$('#lpass').value});
+  if(error) $('#lmsg').textContent='Sai mật khẩu (dùng mật khẩu của Tí hon Studio).';
+};
+sb.auth.onAuthStateChange(async (_e,s) => {
+  $('#login').classList.toggle('hidden',!!s); $('#app').classList.toggle('hidden',!s);
+  if(s && !S.booted){ S.booted=1; await refresh(); }
+});
+
+const PAGES=[['Món ăn','🍲'],['Bí quyết','💡'],['add','➕']];
+window.go = p => { Object.assign(S,{page:p,cat:'',open:null,edit:p==='add'?S.edit:null}); render(); scrollTo(0,0); };
+window.set = (k,v) => { S[k]=v; render(); };
+function render(){
+  $('#tab').innerHTML = PAGES.map(([k,i])=>`<button class="${S.page===k?'on':''}" onclick="go('${k}')"><b>${i}</b>${k==='add'?(S.edit?'Sửa':'Thêm'):k}</button>`).join('');
+  $('#main').innerHTML = S.page==='add' ? pAdd() : S.open ? pOne(S.rows.find(r=>r.id===S.open)) : pList();
+  if(S.page==='add') $('#fk').onchange = () => { $('#fc').innerHTML = catOpts($('#fk').value); };
+}
+function pList(){
+  const kind=S.page, q=S.q.toLowerCase();
+  const all=S.rows.filter(r=>r.kind===kind);
+  const l=all.filter(r=>(!S.cat||r.cat===S.cat) && (!q||[r.title,r.ingredients,r.summary].join(' ').toLowerCase().includes(q)));
+  const cats=[...new Set([...CATS[kind],...all.map(r=>r.cat)])];
+  return `<h1>${kind==='Món ăn'?'🍲 Món ăn':'💡 Bí quyết nấu nướng'}</h1>
+  <input class="in" style="margin:0 0 10px" placeholder="Tìm món, nguyên liệu…" value="${esc(S.q)}" onchange="set('q',this.value)">
+  <div class="chips"><button class="chip ${S.cat?'':'on'}" onclick="set('cat','')">Tất cả</button>${cats.map(c=>{const n=all.filter(r=>r.cat===c).length;
+    return `<button class="chip ${S.cat===c?'on':''}" onclick="set('cat','${esc(c)}')">${esc(c)}${n?' · '+n:''}</button>`}).join('')}</div>
+  ${l.map(r=>`<div class="card rc" onclick="set('open',${r.id})"><b>${r.fav?'⭐ ':''}${esc(r.title)}</b>
+    <span class="tag">${esc(r.cat)}</span>${r.summary?`<div class="small muted" style="margin-top:4px">${esc(r.summary)}</div>`:''}</div>`).join('')
+    || `<p class="muted">Chưa có công thức. Bấm ➕ để thêm.</p>`}`;
+}
+function pOne(r){
+  if(!r) return pList();
+  const sec=(t,s,tag)=>lines(s).length?`<h3>${t}</h3><${tag}>${lines(s).map(x=>`<li>${esc(x)}</li>`).join('')}</${tag}>`:'';
+  return `<button class="btn sm" onclick="set('open',null)">← Quay lại</button>
+  <h1 style="margin-top:10px">${esc(r.title)}</h1>
+  <div class="card"><span class="tag">${esc(r.kind)} · ${esc(r.cat)}</span>${r.summary?`<p>${esc(r.summary)}</p>`:''}
+  ${sec('🧺 Nguyên liệu',r.ingredients,'ul')}${sec('👩‍🍳 Cách làm',r.steps,'ol')}${sec('💡 Mẹo',r.tips,'ul')}
+  ${r.source||r.url?`<p class="small muted">Nguồn: ${esc(r.source||'')} ${safeUrl(r.url)?`<a href="${safeUrl(r.url)}" target="_blank" rel="noopener">link</a>`:''}</p>`:''}</div>
+  <div class="g2"><button class="btn" onclick="fav(${r.id})">${r.fav?'Bỏ ⭐':'⭐ Yêu thích'}</button><button class="btn" onclick="editR(${r.id})">✏️ Sửa</button></div>
+  <button class="btn sm" style="margin-top:10px;background:none;color:var(--muted)" onclick="delR(${r.id})">Xoá công thức</button>`;
+}
+const catOpts = (k,v) => CATS[k].map(c=>`<option ${c===v?'selected':''}>${c}</option>`).join('') + (v&&!CATS[k].includes(v)?`<option selected>${esc(v)}</option>`:'');
+function pAdd(){
+  const r=S.rows.find(x=>x.id===S.edit)||{kind:'Món ăn',cat:'Bò'};
+  return `<h1>${S.edit?'✏️ Sửa công thức':'➕ Thêm công thức'}</h1><div class="card">
+  <div class="g2"><select id="fk" class="in">${Object.keys(CATS).map(k=>`<option ${k===r.kind?'selected':''}>${k}</option>`).join('')}</select>
+  <select id="fc" class="in">${catOpts(r.kind,r.cat)}</select></div>
+  <input id="ft" class="in" placeholder="Tên món / bí quyết" value="${esc(r.title)}">
+  <input id="fs" class="in" placeholder="Mô tả ngắn" value="${esc(r.summary)}">
+  <textarea id="fi" class="in" placeholder="Nguyên liệu (mỗi dòng 1 thứ)">${esc(r.ingredients)}</textarea>
+  <textarea id="fst" class="in" placeholder="Cách làm (mỗi dòng 1 bước)">${esc(r.steps)}</textarea>
+  <textarea id="fm" class="in" placeholder="Mẹo (mỗi dòng 1 mẹo)">${esc(r.tips)}</textarea>
+  <div class="g2"><input id="fso" class="in" placeholder="Nguồn (vd FB, YouTube)" value="${esc(r.source)}"><input id="fu" class="in" placeholder="Link" value="${esc(r.url)}"></div>
+  <button class="btn pri" style="width:100%;margin-top:12px" onclick="save()">Lưu</button>
+  ${S.edit?`<button class="btn" style="width:100%;margin-top:8px" onclick="S_cancel()">Huỷ</button>`:''}</div>`;
+}
+window.S_cancel = () => { const id=S.edit; S.edit=null; go(S.rows.find(x=>x.id===id)?.kind||'Món ăn'); S.open=id; render(); };
+window.save = async () => {
+  const v=id=>$(id).value.trim()||null, title=v('#ft'); if(!title) return toast('Nhập tên món');
+  const d={kind:$('#fk').value,cat:$('#fc').value,title,summary:v('#fs'),ingredients:v('#fi'),steps:v('#fst'),tips:v('#fm'),source:v('#fso'),url:v('#fu')};
+  const r = S.edit ? await sb.from('cook_recipe').update(d).eq('id',S.edit).select().single() : await sb.from('cook_recipe').insert(d).select().single();
+  err(r.error); toast('Đã lưu'); S.edit=null; await refresh(); go(d.kind); S.open=r.data.id; render();
+};
+window.editR = id => { S.edit=id; S.page='add'; render(); scrollTo(0,0); };
+window.fav = async id => { const r=S.rows.find(x=>x.id===id); err((await sb.from('cook_recipe').update({fav:!r.fav}).eq('id',id)).error); r.fav=!r.fav; render(); };
+window.delR = async id => { if(!confirm('Xoá công thức này?')) return; err((await sb.from('cook_recipe').delete().eq('id',id)).error); S.open=null; refresh(); };
+</script>
+</body>
+</html>
