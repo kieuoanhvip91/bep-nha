@@ -46,7 +46,8 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safeUrl = u => /^https?:\/\//.test(u||'') ? esc(u) : '';
 const lines = s => (s||'').split('\n').map(x=>x.trim()).filter(Boolean);
-const S = {page:'Món ăn', cat:'', q:'', open:null, edit:null, rows:[]};
+const METHODS=['Nướng','Hầm – Om','Hấp – Luộc','Kho – Rim','Chiên – Rán','Xào – Rang','Canh – Lẩu','Gỏi – Nộm – Cuốn','Khác'];
+const S = {page:'Món ăn', cat:'', m:'', q:'', open:null, edit:null, rows:[]};
 const toast = t => { const d=document.createElement('div'); d.className='toast'; d.textContent=t; document.body.append(d); setTimeout(()=>d.remove(),1800); };
 const err = e => { if(e){ toast('Lỗi: '+e.message); throw e; } };
 
@@ -63,7 +64,7 @@ sb.auth.onAuthStateChange(async (_e,s) => {
 });
 
 const PAGES=[['Món ăn','🍲'],['Bí quyết','💡'],['add','➕']];
-window.go = p => { Object.assign(S,{page:p,cat:'',open:null,edit:p==='add'?S.edit:null}); render(); scrollTo(0,0); };
+window.go = p => { Object.assign(S,{page:p,cat:'',m:'',open:null,edit:p==='add'?S.edit:null}); render(); scrollTo(0,0); };
 window.set = (k,v) => { S[k]=v; render(); };
 function render(){
   $('#tab').innerHTML = PAGES.map(([k,i])=>`<button class="${S.page===k?'on':''}" onclick="go('${k}')"><b>${i}</b>${k==='add'?(S.edit?'Sửa':'Thêm'):k}</button>`).join('');
@@ -73,14 +74,16 @@ function render(){
 function pList(){
   const kind=S.page, q=S.q.toLowerCase();
   const all=S.rows.filter(r=>r.kind===kind);
-  const l=all.filter(r=>(!S.cat||r.cat===S.cat) && (!q||[r.title,r.ingredients,r.summary].join(' ').toLowerCase().includes(q)));
+  const inCat=all.filter(r=>!S.cat||r.cat===S.cat), ms=METHODS.filter(m=>inCat.some(r=>(r.method||'Khác')===m));
+  const l=inCat.filter(r=>(!S.m||(r.method||'Khác')===S.m) && (!q||[r.title,r.ingredients,r.summary].join(' ').toLowerCase().includes(q)));
   const cats=[...new Set([...CATS[kind],...all.map(r=>r.cat)])];
   return `<h1>${kind==='Món ăn'?'🍲 Món ăn':'💡 Bí quyết nấu nướng'}</h1>
   <input class="in" style="margin:0 0 10px" placeholder="Tìm món, nguyên liệu…" value="${esc(S.q)}" onchange="set('q',this.value)">
-  <div class="chips"><button class="chip ${S.cat?'':'on'}" onclick="set('cat','')">Tất cả</button>${cats.map(c=>{const n=all.filter(r=>r.cat===c).length;
-    return `<button class="chip ${S.cat===c?'on':''}" onclick="set('cat','${esc(c)}')">${esc(c)}${n?' · '+n:''}</button>`}).join('')}</div>
+  <div class="chips"><button class="chip ${S.cat?'':'on'}" onclick="S.m='';set('cat','')">Tất cả</button>${cats.map(c=>{const n=all.filter(r=>r.cat===c).length;
+    return `<button class="chip ${S.cat===c?'on':''}" onclick="S.m='';set('cat','${esc(c)}')">${esc(c)}${n?' · '+n:''}</button>`}).join('')}</div>
+  ${kind==='Món ăn'&&ms.length>1?`<div class="chips"><button class="chip ${S.m?'':'on'}" onclick="set('m','')">Mọi cách nấu</button>${ms.map(m=>`<button class="chip ${S.m===m?'on':''}" onclick="set('m','${m}')">${m} · ${inCat.filter(r=>(r.method||'Khác')===m).length}</button>`).join('')}</div>`:''}
   ${l.map(r=>`<div class="card rc" onclick="set('open',${r.id})"><b>${r.fav?'⭐ ':''}${esc(r.title)}</b>
-    <span class="tag">${esc(r.cat)}</span>${r.summary?`<div class="small muted" style="margin-top:4px">${esc(r.summary)}</div>`:''}</div>`).join('')
+    <span class="tag">${esc(r.cat)}</span>${r.method?`<span class="tag">${esc(r.method)}</span>`:''}${r.summary?`<div class="small muted" style="margin-top:4px">${esc(r.summary)}</div>`:''}</div>`).join('')
     || `<p class="muted">Chưa có công thức. Bấm ➕ để thêm.</p>`}`;
 }
 function pOne(r){
@@ -100,6 +103,7 @@ function pAdd(){
   return `<h1>${S.edit?'✏️ Sửa công thức':'➕ Thêm công thức'}</h1><div class="card">
   <div class="g2"><select id="fk" class="in">${Object.keys(CATS).map(k=>`<option ${k===r.kind?'selected':''}>${k}</option>`).join('')}</select>
   <select id="fc" class="in">${catOpts(r.kind,r.cat)}</select></div>
+  <select id="fme" class="in"><option value="">Cách nấu…</option>${METHODS.map(m=>`<option ${m===r.method?'selected':''}>${m}</option>`).join('')}</select>
   <input id="ft" class="in" placeholder="Tên món / bí quyết" value="${esc(r.title)}">
   <input id="fs" class="in" placeholder="Mô tả ngắn" value="${esc(r.summary)}">
   <textarea id="fi" class="in" placeholder="Nguyên liệu (mỗi dòng 1 thứ)">${esc(r.ingredients)}</textarea>
@@ -112,7 +116,7 @@ function pAdd(){
 window.S_cancel = () => { const id=S.edit; S.edit=null; go(S.rows.find(x=>x.id===id)?.kind||'Món ăn'); S.open=id; render(); };
 window.save = async () => {
   const v=id=>$(id).value.trim()||null, title=v('#ft'); if(!title) return toast('Nhập tên món');
-  const d={kind:$('#fk').value,cat:$('#fc').value,title,summary:v('#fs'),ingredients:v('#fi'),steps:v('#fst'),tips:v('#fm'),source:v('#fso'),url:v('#fu')};
+  const d={kind:$('#fk').value,cat:$('#fc').value,title,method:v('#fme'),summary:v('#fs'),ingredients:v('#fi'),steps:v('#fst'),tips:v('#fm'),source:v('#fso'),url:v('#fu')};
   const r = S.edit ? await sb.from('cook_recipe').update(d).eq('id',S.edit).select().single() : await sb.from('cook_recipe').insert(d).select().single();
   err(r.error); toast('Đã lưu'); S.edit=null; await refresh(); go(d.kind); S.open=r.data.id; render();
 };
