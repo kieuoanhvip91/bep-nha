@@ -88,11 +88,11 @@ function pList(){
 }
 function pOne(r){
   if(!r) return pList();
-  const sec=(t,s,tag)=>lines(s).length?`<h3>${t}</h3><${tag}>${lines(s).map(x=>`<li>${esc(x)}</li>`).join('')}</${tag}>`:'';
+  const sec=(t,s,tag,noNum)=>lines(s).length?`<h3>${t}</h3><${tag}>${lines(s).map(x=>`<li>${esc(noNum?x.replace(/^\s*(Bước\s*)?\d+\s*[.):]\s*/i,''):x)}</li>`).join('')}</${tag}>`:'';
   return `<button class="btn sm" onclick="set('open',null)">← Quay lại</button>
   <h1 style="margin-top:10px">${esc(r.title)}</h1>
   <div class="card"><span class="tag">${esc(r.kind)} · ${esc(r.cat)}</span>${r.summary?`<p>${esc(r.summary)}</p>`:''}
-  ${sec('🧺 Nguyên liệu',r.ingredients,'ul')}${sec('👩‍🍳 Cách làm',r.steps,'ol')}${sec('💡 Mẹo',r.tips,'ul')}
+  ${sec('🧺 Nguyên liệu',r.ingredients,'ol')}${sec('👩‍🍳 Cách làm',r.steps,'ul',1)}${sec('💡 Mẹo',r.tips,'ul')}
   ${r.source||r.url?`<p class="small muted">Nguồn: ${esc(r.source||'')} ${safeUrl(r.url)?`<a href="${safeUrl(r.url)}" target="_blank" rel="noopener">link</a>`:''}</p>`:''}</div>
   <div class="g2"><button class="btn" onclick="fav(${r.id})">${r.fav?'Bỏ ⭐':'⭐ Yêu thích'}</button><button class="btn" onclick="editR(${r.id})">✏️ Sửa</button></div>
   <button class="btn sm" style="margin-top:10px;background:none;color:var(--muted)" onclick="delR(${r.id})">Xoá công thức</button>`;
