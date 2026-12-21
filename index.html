@@ -3,25 +3,46 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Bếp nhà Oanh</title>
-<meta name="apple-mobile-web-app-title" content="Bếp nhà"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#C2410C"><link rel="icon" href="icon-180.png"><link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-title" content="Bếp nhà"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#F7F4EF"><link rel="icon" href="icon-180.png"><link rel="apple-touch-icon" href="icon-180.png">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--brand:#C2410C;--ink:#431407;--brand-50:#FFF1E6;--mint:#DCF2E3;--yellow:#FFE7A3;--bg:#FFFBF5;--line:#F1E4D6;--muted:#7C6F64}
-*{box-sizing:border-box}body{margin:0;font:15px/1.55 'Be Vietnam Pro',system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+:root{--brand:#B4532A;--brand-50:#F7EBE3;--ink:#2A211C;--muted:#8A7F76;--bg:#F7F4EF;--line:#ECE6DE;--r:16px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;font:15px/1.55 'Be Vietnam Pro',system-ui,sans-serif;color:var(--ink);background:var(--bg)}
 button,input,select,textarea{font:inherit;color:inherit}.hidden{display:none!important}a{color:var(--brand)}
-.wrap{max-width:640px;margin:0 auto;padding:16px 14px calc(80px + env(safe-area-inset-bottom))}
-.card{background:#fff;border-radius:18px;border:1.5px solid var(--line);padding:16px;margin-bottom:12px}
-.in{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;outline:0;margin-top:8px}.in:focus{border-color:var(--brand)}textarea.in{min-height:90px}
-.btn{border:0;border-radius:12px;padding:10px 16px;font-weight:600;cursor:pointer;background:var(--brand-50);color:var(--brand)}.btn.pri{background:var(--brand);color:#fff}.btn.sm{padding:5px 10px;font-size:13px}
+.wrap{max-width:720px;margin:0 auto;padding:14px 18px calc(86px + env(safe-area-inset-bottom))}
+.card{background:#fff;border-radius:var(--r);padding:16px;margin-bottom:12px;box-shadow:0 1px 2px rgba(60,40,20,.05)}
+.in{width:100%;border:1px solid var(--line);border-radius:12px;padding:11px 13px;background:#fff;outline:0;margin-top:8px}.in:focus{border-color:var(--brand)}textarea.in{min-height:90px}
+.btn{border:0;border-radius:12px;padding:11px 16px;font-weight:600;cursor:pointer;background:var(--brand-50);color:var(--brand)}.btn.pri{background:var(--brand);color:#fff}.btn.sm{padding:6px 12px;font-size:13px}
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.muted{color:var(--muted)}.small{font-size:13px}
-h1{font-size:21px;margin:4px 0 12px;padding:18px 16px;border-radius:18px;color:#fff;background:linear-gradient(120deg,#C2410C,#F59E0B)}h3{margin:14px 0 6px;font-size:15px;color:var(--brand)}
-.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:8px}.chip{border:1.5px solid var(--line);background:#fff;border-radius:20px;padding:6px 12px;cursor:pointer;white-space:nowrap}.chip.on{background:var(--brand);color:#fff;border-color:var(--brand);font-weight:600}
-.rc{cursor:pointer}.rc b{display:block}.tag{font-size:12px;border-radius:8px;padding:1px 7px;background:var(--brand-50);color:var(--brand)}
-ul,ol{margin:4px 0;padding-left:22px}li{margin:3px 0}
-.tab{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;padding:6px 0 calc(6px + env(safe-area-inset-bottom))}
-.tab button{flex:1;border:0;background:none;font-size:12px;font-weight:600;color:var(--muted);padding:4px 0}.tab button.on{color:var(--brand)}.tab b{display:block;font-size:22px}
+.hd{display:flex;align-items:end;justify-content:space-between;margin:6px 0 14px}.hd small{color:var(--muted);font-size:13px}.hd h1{margin:0;font-size:26px;font-weight:800;letter-spacing:-.4px;line-height:1.2}
+.search{position:relative;margin-bottom:16px}.search input{margin:0;padding-left:40px;border:0;box-shadow:0 1px 3px rgba(60,40,20,.08);height:46px}.search svg{position:absolute;left:13px;top:13px;color:var(--muted)}
+.cats{display:flex;gap:14px;overflow-x:auto;padding:2px 2px 6px;margin:0 -18px 14px;padding-left:18px;scrollbar-width:none}.cats::-webkit-scrollbar,.row::-webkit-scrollbar,.chips::-webkit-scrollbar{display:none}
+.cat{flex:none;width:64px;text-align:center;border:0;background:none;padding:0;cursor:pointer;font-size:12px;color:var(--muted)}
+.cat i{display:grid;place-items:center;width:58px;height:58px;margin:0 auto 5px;border-radius:50%;font-style:normal;font-size:26px;background:#fff;box-shadow:0 1px 3px rgba(60,40,20,.08);transition:.15s}
+.cat.on{color:var(--ink);font-weight:700}.cat.on i{box-shadow:0 0 0 2px var(--brand)}
+.chips{display:flex;gap:6px;overflow-x:auto;margin:0 0 14px;scrollbar-width:none}.chip{flex:none;border:1px solid var(--line);background:transparent;border-radius:20px;padding:5px 12px;cursor:pointer;font-size:13px;color:var(--muted)}.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.sec{display:flex;justify-content:space-between;align-items:baseline;margin:18px 0 10px}.sec h2{margin:0;font-size:17px;font-weight:700}.sec button{border:0;background:none;color:var(--brand);font-size:13px;font-weight:600;cursor:pointer}
+.row{display:flex;gap:12px;overflow-x:auto;margin:0 -18px;padding:0 18px 4px;scroll-snap-type:x mandatory;scrollbar-width:none}.row .rc{flex:none;width:44%;max-width:200px;scroll-snap-align:start}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.rc{cursor:pointer;background:none;border:0;padding:0;text-align:left;min-width:0}
+.ph{position:relative;aspect-ratio:4/3;border-radius:14px;overflow:hidden;display:grid;place-items:center;font-size:44px;margin-bottom:7px}.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph .st{position:absolute;top:7px;right:7px;width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;font-size:13px}
+.rc b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:14px;font-weight:600;line-height:1.35}.rc span{display:block;font-size:12px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tips .rc{display:flex;gap:12px;align-items:center;background:#fff;border-radius:14px;padding:10px;margin-bottom:10px;width:100%}.tips .ph{width:64px;flex:none;margin:0;font-size:28px;aspect-ratio:1}
+.occ{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:6px}.occ button{border:0;border-radius:var(--r);padding:18px 14px;text-align:left;cursor:pointer;min-height:110px;display:flex;flex-direction:column;justify-content:space-between}.occ b{font-size:18px}.occ small{opacity:.75}.occ button.on{box-shadow:0 0 0 2px var(--brand)}
+.hero{position:relative;margin:-14px -18px 0;aspect-ratio:16/10;max-height:340px;display:grid;place-items:center;font-size:80px;overflow:hidden}.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero .bk{position:absolute;top:calc(12px + env(safe-area-inset-top));left:14px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.92);font-size:18px;cursor:pointer}
+.sheet{position:relative;background:var(--bg);border-radius:22px 22px 0 0;margin:-22px -18px 0;padding:20px 18px 0}.sheet h1{font-size:23px;margin:0 0 4px;line-height:1.25;letter-spacing:-.3px}
+.meta{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 12px}.tag{font-size:12px;border-radius:20px;padding:3px 10px;background:#fff;color:var(--muted)}
+.seg{display:flex;background:#EDE7DF;border-radius:12px;padding:3px;margin:6px 0 12px}.seg button{flex:1;border:0;background:none;border-radius:10px;padding:8px;font-weight:600;color:var(--muted);cursor:pointer;font-size:14px}.seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.ing li{list-style:none;display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}.ing li:last-child{border:0}.ing li:before{content:'';flex:none;width:18px;height:18px;border-radius:6px;border:1.5px solid #CFC5BA;margin-top:2px}.ing li.ck{color:var(--muted);text-decoration:line-through}.ing li.ck:before{background:var(--brand);border-color:var(--brand)}
+ul.ing,ol.stp{margin:0;padding:0}.stp{counter-reset:s}.stp li{list-style:none;position:relative;padding:0 0 14px 40px;counter-increment:s}.stp li:before{content:counter(s);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;background:var(--brand-50);color:var(--brand);font-weight:700;font-size:13px;display:grid;place-items:center}
+.tipbox{background:#FBF3E4;border-radius:14px;padding:12px 14px;margin-top:4px}.tipbox ul{margin:4px 0 0;padding-left:20px}
+.tab{position:fixed;bottom:0;left:0;right:0;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);display:flex;padding:7px 0 calc(7px + env(safe-area-inset-bottom));z-index:5}
+.tab button{flex:1;border:0;background:none;font-size:11px;font-weight:600;color:#A79D94;padding:2px 0;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer}.tab button.on{color:var(--brand)}
 .login{min-height:100vh;display:grid;place-items:center;padding:20px}.login .card{width:100%;max-width:360px;text-align:center}
-.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:var(--brand);color:#fff;padding:10px 16px;border-radius:12px;z-index:9}
+.toast{position:fixed;bottom:96px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;z-index:9}
+.empty{text-align:center;color:var(--muted);padding:30px 0}
 </style>
 </head>
 <body>
@@ -48,7 +69,7 @@ const esc = s => String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>
 const safeUrl = u => /^https?:\/\//.test(u||'') ? esc(u) : '';
 const lines = s => (s||'').split('\n').map(x=>x.trim()).filter(Boolean);
 const METHODS=['Nướng','Hầm – Om','Hấp – Luộc','Kho – Rim','Chiên – Rán','Xào – Rang','Canh – Lẩu','Gỏi – Nộm – Cuốn','Khác'];
-const S = {page:'Món ăn', cat:'', m:'', q:'', open:null, edit:null, rows:[]};
+const S = {page:'Món ăn', cat:'', m:'', q:'', tabI:0, open:null, edit:null, rows:[]};
 const toast = t => { const d=document.createElement('div'); d.className='toast'; d.textContent=t; document.body.append(d); setTimeout(()=>d.remove(),1800); };
 const err = e => { if(e){ toast('Lỗi: '+e.message); throw e; } };
 
@@ -64,49 +85,76 @@ sb.auth.onAuthStateChange(async (_e,s) => {
   if(s && !S.booted){ S.booted=1; await refresh(); }
 });
 
-const PAGES=[['Món ăn','🍲'],['Bí quyết','💡'],['Mâm cơm Nghệ An','🍱'],['add','➕']];
-const H1={'Món ăn':'🍲 Món ăn','Bí quyết':'💡 Bí quyết nấu nướng','Mâm cơm Nghệ An':'🍱 Mâm cơm Nghệ An'};
-window.go = p => { Object.assign(S,{page:p,cat:'',m:'',open:null,edit:p==='add'?S.edit:null}); render(); scrollTo(0,0); };
-window.set = (k,v) => { S[k]=v; render(); };
+// Ảnh: cột img, không có thì lấy thumbnail YouTube, không nữa thì ô màu nhạt + emoji theo nhóm.
+const EMO={'Bò':'🥩','Gà':'🍗','Heo':'🥓','Vịt':'🦆','Cá':'🐟','Hải sản':'🦐','Trứng':'🥚','Đậu phụ':'🧈','Rau củ':'🥬','Bún – Phở – Mì':'🍜','Bánh':'🥟','Xôi':'🍙','Lẩu':'🍲','Nem':'🌯','Nộm – Gỏi':'🥗','Đồ uống':'🍵','Chim bồ câu':'🕊️','Món Nghệ An':'🏡','Nước dùng':'🥣','Sơ chế':'🔪','Nêm nếm – Nước chấm':'🧂','Nước chấm':'🧂','Bảo quản':'🫙','Gợi ý mâm cơm':'🍱','Giỗ':'🕯️','Tết':'🧧'};
+const TONE=['#F3E6DA','#E6EDDF','#F4EBD3','#E3E9EE','#EFE1E1','#E9E4F0'];
+const tone=c=>TONE[[...String(c)].reduce((a,x)=>a+x.charCodeAt(0),0)%TONE.length];
+const yt=u=>(String(u||'').match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/)||[])[1];
+const imgOf=r=>safeUrl(r.img)||(yt(r.url)?`https://i.ytimg.com/vi/${yt(r.url)}/hqdefault.jpg`:'');
+const ph=(r,cls='ph')=>`<div class="${cls}" style="background:${tone(r.cat)}">${EMO[r.cat]||'🍽️'}${imgOf(r)?`<img loading="lazy" src="${imgOf(r)}" alt="" onerror="this.remove()">`:''}${cls==='ph'&&r.fav?'<span class="st">⭐</span>':''}</div>`;
+const card=r=>`<button class="rc" onclick="set('open',${r.id})">${ph(r)}<b>${esc(r.title)}</b><span>${esc([r.cat,r.method].filter(Boolean).join(' · '))}</span></button>`;
+const tip=r=>`<button class="rc" onclick="set('open',${r.id})">${ph(r)}<div style="min-width:0"><b>${esc(r.title)}</b><span>${esc(r.summary||r.cat)}</span></div></button>`;
+const IC={'Món ăn':'<path d="M3 11h18a9 9 0 0 1-18 0Z"/><path d="M12 3v3M8 5v2M16 5v2"/>','Bí quyết':'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3Z"/>','Mâm cơm Nghệ An':'<circle cx="12" cy="13" r="8"/><path d="M2 13h20"/><path d="M9 5l1 3M15 5l-1 3"/>','add':'<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>'};
+const svg=(d,n=22)=>`<svg width="${n}" height="${n}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const PAGES=[['Món ăn','Món ăn'],['Bí quyết','Bí quyết'],['Mâm cơm Nghệ An','Mâm cơm'],['add','Thêm']];
+const H1={'Món ăn':['Hôm nay nấu gì?','Bếp nhà Oanh'],'Bí quyết':['Bí quyết nấu nướng','Mẹo vặt nhà bếp'],'Mâm cơm Nghệ An':['Mâm cơm Nghệ An','Hương vị quê nhà']};
+window.go = p => { Object.assign(S,{page:p,cat:'',m:'',q:'',open:null,tabI:0,edit:p==='add'?S.edit:null}); render(); scrollTo(0,0); };
+window.set = (k,v) => { S[k]=v; if(k==='cat') S.m=''; if(k==='open') S.tabI=0; render(); if(k==='open') scrollTo(0,0); };
+window.ck = el => el.classList.toggle('ck');
 function render(){
-  $('#tab').innerHTML = PAGES.map(([k,i])=>`<button class="${S.page===k?'on':''}" onclick="go('${k}')"><b>${i}</b>${k==='add'?(S.edit?'Sửa':'Thêm'):k}</button>`).join('');
+  $('#tab').innerHTML = PAGES.map(([k,n])=>`<button class="${S.page===k?'on':''}" onclick="go('${k}')">${svg(IC[k])}${k==='add'&&S.edit?'Sửa':n}</button>`).join('');
   $('#main').innerHTML = S.page==='add' ? pAdd() : S.open ? pOne(S.rows.find(r=>r.id===S.open)) : pList();
   if(S.page==='add') $('#fk').onchange = () => { $('#fc').innerHTML = catOpts($('#fk').value); };
 }
 function pList(){
-  const kind=S.page, q=S.q.toLowerCase();
+  const kind=S.page, q=S.q.toLowerCase(), [t,sub]=H1[kind];
   const all=S.rows.filter(r=>r.kind===kind);
+  const cats=[...new Set([...CATS[kind],...all.map(r=>r.cat)])].filter(c=>all.some(r=>r.cat===c)||kind==='Mâm cơm Nghệ An');
   const inCat=all.filter(r=>!S.cat||r.cat===S.cat), ms=METHODS.filter(m=>inCat.some(r=>(r.method||'Khác')===m));
-  const l=inCat.filter(r=>(!S.m||(r.method||'Khác')===S.m) && (!q||[r.title,r.ingredients,r.summary].join(' ').toLowerCase().includes(q)));
-  const cats=[...new Set([...CATS[kind],...all.map(r=>r.cat)])];
-  return `<h1>${H1[kind]}</h1>
-  <input class="in" style="margin:0 0 10px" placeholder="Tìm món, nguyên liệu…" value="${esc(S.q)}" onchange="set('q',this.value)">
-  <div class="chips"><button class="chip ${S.cat?'':'on'}" onclick="S.m='';set('cat','')">Tất cả</button>${cats.map(c=>{const n=all.filter(r=>r.cat===c).length;
-    return `<button class="chip ${S.cat===c?'on':''}" onclick="S.m='';set('cat','${esc(c)}')">${esc(c)}${n?' · '+n:''}</button>`}).join('')}</div>
-  ${kind==='Món ăn'&&ms.length>1?`<div class="chips"><button class="chip ${S.m?'':'on'}" onclick="set('m','')">Mọi cách nấu</button>${ms.map(m=>`<button class="chip ${S.m===m?'on':''}" onclick="set('m','${m}')">${m} · ${inCat.filter(r=>(r.method||'Khác')===m).length}</button>`).join('')}</div>`:''}
-  ${l.map(r=>`<div class="card rc" onclick="set('open',${r.id})"><b>${r.fav?'⭐ ':''}${esc(r.title)}</b>
-    <span class="tag">${esc(r.cat)}</span>${r.method?`<span class="tag">${esc(r.method)}</span>`:''}${r.summary?`<div class="small muted" style="margin-top:4px">${esc(r.summary)}</div>`:''}</div>`).join('')
-    || `<p class="muted">Chưa có công thức. Bấm ➕ để thêm.</p>`}`;
+  const l=inCat.filter(r=>(!S.m||(r.method||'Khác')===S.m)&&(!q||[r.title,r.ingredients,r.summary,r.cat].join(' ').toLowerCase().includes(q)));
+  const head=`<div class="hd"><div><small>${sub}</small><h1>${t}</h1></div><small>${all.length} công thức</small></div>
+  <div class="search">${svg('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',20)}<input class="in" placeholder="Tìm món, nguyên liệu…" value="${esc(S.q)}" oninput="clearTimeout(window._t);window._t=setTimeout(()=>{set('q',this.value);const i=document.querySelector('.search input');i.focus();i.setSelectionRange(99,99)},300)"></div>`;
+  const empty=`<div class="empty">Chưa có công thức nào.<br><button class="btn sm" style="margin-top:10px" onclick="go('add')">+ Thêm công thức</button></div>`;
+  if(kind==='Mâm cơm Nghệ An'){
+    const D={'Giỗ':['🕯️','#EFE6DA','Mâm cúng, cỗ giỗ'],'Tết':['🧧','#F3E1DC','Mâm cỗ ngày Tết']};
+    return head+`<div class="occ">${cats.map(c=>{const d=D[c]||['🍱',tone(c),''];return `<button class="${S.cat===c?'on':''}" style="background:${d[1]}" onclick="set('cat','${S.cat===c?'':esc(c)}')"><span style="font-size:30px">${d[0]}</span><div><b>${esc(c)}</b><br><small>${d[2]} · ${all.filter(r=>r.cat===c).length} món</small></div></button>`}).join('')}</div>
+    ${l.length?`<div class="sec"><h2>${S.cat||'Tất cả món'}</h2></div><div class="grid">${l.map(card).join('')}</div>`:empty}`;
+  }
+  if(kind==='Bí quyết') return head+`<div class="chips"><button class="chip ${S.cat?'':'on'}" onclick="set('cat','')">Tất cả</button>${cats.map(c=>`<button class="chip ${S.cat===c?'on':''}" onclick="set('cat','${esc(c)}')">${esc(c)}</button>`).join('')}</div><div class="tips">${l.map(tip).join('')||empty}</div>`;
+  const catBar=`<div class="cats"><button class="cat ${S.cat?'':'on'}" onclick="set('cat','')"><i>🍽️</i>Tất cả</button>${cats.map(c=>`<button class="cat ${S.cat===c?'on':''}" onclick="set('cat','${esc(c)}')"><i style="background:${tone(c)}">${EMO[c]||'🍽️'}</i>${esc(c)}</button>`).join('')}</div>`;
+  if(!S.cat&&!q){ // Trang chủ: Yêu thích + mỗi nhóm 1 hàng cuộn ngang
+    const favs=all.filter(r=>r.fav), byN=cats.map(c=>[c,all.filter(r=>r.cat===c)]).sort((a,b)=>b[1].length-a[1].length);
+    const rowOf=(h,rs,c)=>`<div class="sec"><h2>${h}</h2>${c?`<button onclick="set('cat','${esc(c)}')">Xem ${rs.length} ›</button>`:''}</div><div class="row">${rs.slice(0,8).map(card).join('')}</div>`;
+    return head+catBar+(favs.length?rowOf('⭐ Yêu thích',favs):'')+byN.map(([c,rs])=>rowOf(`${EMO[c]||''} ${esc(c)}`,rs,c)).join('')||empty;
+  }
+  return head+catBar+(ms.length>1?`<div class="chips"><button class="chip ${S.m?'':'on'}" onclick="set('m','')">Mọi cách nấu</button>${ms.map(m=>`<button class="chip ${S.m===m?'on':''}" onclick="set('m','${m}')">${m}</button>`).join('')}</div>`:'')+
+    (l.length?`<div class="grid">${l.map(card).join('')}</div>`:`<div class="empty">Không tìm thấy món phù hợp.</div>`);
 }
 function pOne(r){
   if(!r) return pList();
-  const sec=(t,s,tag,noNum)=>lines(s).length?`<h3>${t}</h3><${tag}>${lines(s).map(x=>`<li>${esc(noNum?x.replace(/^\s*(Bước\s*)?\d+\s*[.):]\s*/i,''):x)}</li>`).join('')}</${tag}>`:'';
-  return `<button class="btn sm" onclick="set('open',null)">← Quay lại</button>
-  <h1 style="margin-top:10px">${esc(r.title)}</h1>
-  <div class="card"><span class="tag">${esc(r.kind)} · ${esc(r.cat)}</span>${r.summary?`<p>${esc(r.summary)}</p>`:''}
-  ${sec('🧺 Nguyên liệu',r.ingredients,'ol')}${sec('👩‍🍳 Cách làm',r.steps,'ul',1)}${sec('💡 Mẹo',r.tips,'ul')}
-  ${r.source||r.url?`<p class="small muted">Nguồn: ${esc(r.source||'')} ${safeUrl(r.url)?`<a href="${safeUrl(r.url)}" target="_blank" rel="noopener">link</a>`:''}</p>`:''}</div>
-  <div class="g2"><button class="btn" onclick="fav(${r.id})">${r.fav?'Bỏ ⭐':'⭐ Yêu thích'}</button><button class="btn" onclick="editR(${r.id})">✏️ Sửa</button></div>
-  <button class="btn sm" style="margin-top:10px;background:none;color:var(--muted)" onclick="delR(${r.id})">Xoá công thức</button>`;
+  const ing=lines(r.ingredients), st=lines(r.steps).map(x=>x.replace(/^\s*(Bước\s*)?\d+\s*[.):]\s*/i,'')), tp=lines(r.tips);
+  const tabs=[ing.length&&['Nguyên liệu · '+ing.length,`<ul class="ing">${ing.map(x=>`<li onclick="ck(this)">${esc(x)}</li>`).join('')}</ul>`],
+              st.length&&['Cách làm · '+st.length,`<ol class="stp">${st.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`]].filter(Boolean);
+  const i=Math.min(S.tabI||0,tabs.length-1);
+  return `${ph(r,'hero').replace('</div>',`<button class="bk" onclick="set('open',null)">←</button></div>`)}<div class="sheet">
+  <h1>${esc(r.title)}</h1><div class="meta"><span class="tag">${esc(r.cat)}</span>${r.method?`<span class="tag">${esc(r.method)}</span>`:''}${r.source?`<span class="tag">${esc(r.source)}</span>`:''}</div>
+  ${r.summary?`<p class="muted" style="margin:0 0 10px">${esc(r.summary)}</p>`:''}
+  ${tabs.length>1?`<div class="seg">${tabs.map((t,j)=>`<button class="${i===j?'on':''}" onclick="set('tabI',${j})">${t[0]}</button>`).join('')}</div>`:''}
+  ${tabs.length?`<div class="card">${tabs[i][1]}</div>`:''}
+  ${tp.length?`<div class="tipbox"><b>💡 Mẹo</b><ul>${tp.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}
+  ${safeUrl(r.url)?`<a class="btn" style="display:block;text-align:center;text-decoration:none;margin-top:12px" href="${safeUrl(r.url)}" target="_blank" rel="noopener">${yt(r.url)?'▶ Xem video':'Mở nguồn gốc'}</a>`:''}
+  <div class="g2" style="margin-top:10px"><button class="btn" onclick="fav(${r.id})">${r.fav?'Bỏ yêu thích':'⭐ Yêu thích'}</button><button class="btn" onclick="editR(${r.id})">✏️ Sửa</button></div>
+  <button class="btn sm" style="margin:12px auto 0;display:block;background:none;color:var(--muted)" onclick="delR(${r.id})">Xoá công thức</button></div>`;
 }
 const catOpts = (k,v) => CATS[k].map(c=>`<option ${c===v?'selected':''}>${c}</option>`).join('') + (v&&!CATS[k].includes(v)?`<option selected>${esc(v)}</option>`:'');
 function pAdd(){
   const r=S.rows.find(x=>x.id===S.edit)||{kind:'Món ăn',cat:'Bò'};
-  return `<h1>${S.edit?'✏️ Sửa công thức':'➕ Thêm công thức'}</h1><div class="card">
+  return `<div class="hd"><div><small>Bếp nhà Oanh</small><h1>${S.edit?'Sửa công thức':'Thêm công thức'}</h1></div></div><div class="card">
   <div class="g2"><select id="fk" class="in">${Object.keys(CATS).map(k=>`<option ${k===r.kind?'selected':''}>${k}</option>`).join('')}</select>
   <select id="fc" class="in">${catOpts(r.kind,r.cat)}</select></div>
   <select id="fme" class="in"><option value="">Cách nấu…</option>${METHODS.map(m=>`<option ${m===r.method?'selected':''}>${m}</option>`).join('')}</select>
   <input id="ft" class="in" placeholder="Tên món / bí quyết" value="${esc(r.title)}">
+  <input id="fim" class="in" placeholder="Link ảnh món (không bắt buộc)" value="${esc(r.img)}">
   <input id="fs" class="in" placeholder="Mô tả ngắn" value="${esc(r.summary)}">
   <textarea id="fi" class="in" placeholder="Nguyên liệu (mỗi dòng 1 thứ)">${esc(r.ingredients)}</textarea>
   <textarea id="fst" class="in" placeholder="Cách làm (mỗi dòng 1 bước)">${esc(r.steps)}</textarea>
@@ -118,9 +166,9 @@ function pAdd(){
 window.S_cancel = () => { const id=S.edit; S.edit=null; go(S.rows.find(x=>x.id===id)?.kind||'Món ăn'); S.open=id; render(); };
 window.save = async () => {
   const v=id=>$(id).value.trim()||null, title=v('#ft'); if(!title) return toast('Nhập tên món');
-  const d={kind:$('#fk').value,cat:$('#fc').value,title,method:v('#fme'),summary:v('#fs'),ingredients:v('#fi'),steps:v('#fst'),tips:v('#fm'),source:v('#fso'),url:v('#fu')};
+  const d={kind:$('#fk').value,cat:$('#fc').value,title,method:v('#fme'),summary:v('#fs'),ingredients:v('#fi'),steps:v('#fst'),tips:v('#fm'),source:v('#fso'),url:v('#fu'),img:v('#fim')};
   const r = S.edit ? await sb.from('cook_recipe').update(d).eq('id',S.edit).select().single() : await sb.from('cook_recipe').insert(d).select().single();
-  err(r.error); toast('Đã lưu'); S.edit=null; await refresh(); go(d.kind); S.open=r.data.id; render();
+  err(r.error); toast('Đã lưu'); S.edit=null; await refresh(); go(d.kind); set('open',r.data.id);
 };
 window.editR = id => { S.edit=id; S.page='add'; render(); scrollTo(0,0); };
 window.fav = async id => { const r=S.rows.find(x=>x.id===id); err((await sb.from('cook_recipe').update({fav:!r.fav}).eq('id',id)).error); r.fav=!r.fav; render(); };
