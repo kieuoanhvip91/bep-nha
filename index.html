@@ -41,7 +41,8 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
 const sb = createClient('https://adfbdlrdjnuppooizigv.supabase.co', 'sb_publishable_MuRXH0X6Ml3jUgzl2XGg9w_lQKFbY6K');
 const OWNER = 'kieuoanh0912@gmail.com';
 const CATS = {'Món ăn':['Bò','Gà','Heo','Vịt','Cá','Hải sản','Trứng','Đậu phụ','Rau củ','Bún – Phở – Mì','Bánh','Khác'],
-              'Bí quyết':['Nước dùng','Sơ chế','Nêm nếm – Nước chấm','Bảo quản','Khác']};
+              'Bí quyết':['Nước dùng','Sơ chế','Nêm nếm – Nước chấm','Bảo quản','Khác'],
+              'Mâm cơm Nghệ An':['Giỗ','Tết']};
 const $ = s => document.querySelector(s);
 const esc = s => String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safeUrl = u => /^https?:\/\//.test(u||'') ? esc(u) : '';
@@ -63,7 +64,8 @@ sb.auth.onAuthStateChange(async (_e,s) => {
   if(s && !S.booted){ S.booted=1; await refresh(); }
 });
 
-const PAGES=[['Món ăn','🍲'],['Bí quyết','💡'],['add','➕']];
+const PAGES=[['Món ăn','🍲'],['Bí quyết','💡'],['Mâm cơm Nghệ An','🍱'],['add','➕']];
+const H1={'Món ăn':'🍲 Món ăn','Bí quyết':'💡 Bí quyết nấu nướng','Mâm cơm Nghệ An':'🍱 Mâm cơm Nghệ An'};
 window.go = p => { Object.assign(S,{page:p,cat:'',m:'',open:null,edit:p==='add'?S.edit:null}); render(); scrollTo(0,0); };
 window.set = (k,v) => { S[k]=v; render(); };
 function render(){
@@ -77,7 +79,7 @@ function pList(){
   const inCat=all.filter(r=>!S.cat||r.cat===S.cat), ms=METHODS.filter(m=>inCat.some(r=>(r.method||'Khác')===m));
   const l=inCat.filter(r=>(!S.m||(r.method||'Khác')===S.m) && (!q||[r.title,r.ingredients,r.summary].join(' ').toLowerCase().includes(q)));
   const cats=[...new Set([...CATS[kind],...all.map(r=>r.cat)])];
-  return `<h1>${kind==='Món ăn'?'🍲 Món ăn':'💡 Bí quyết nấu nướng'}</h1>
+  return `<h1>${H1[kind]}</h1>
   <input class="in" style="margin:0 0 10px" placeholder="Tìm món, nguyên liệu…" value="${esc(S.q)}" onchange="set('q',this.value)">
   <div class="chips"><button class="chip ${S.cat?'':'on'}" onclick="S.m='';set('cat','')">Tất cả</button>${cats.map(c=>{const n=all.filter(r=>r.cat===c).length;
     return `<button class="chip ${S.cat===c?'on':''}" onclick="S.m='';set('cat','${esc(c)}')">${esc(c)}${n?' · '+n:''}</button>`}).join('')}</div>
